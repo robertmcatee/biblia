@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources and method — Biblia</title><meta name="description" content="Independent static Bible reader prototype using public-domain texts.">
+<link rel="stylesheet" href="assets/style.css"></head><body data-root="" data-mode="english">
+<a class="skip" href="#main">Skip to text</a><header class="site"><div class="bar">
+<a class="brand" href="index.html"><b>✠</b> Biblia</a><span class="tag">Independent prototype</span>
+<nav class="modes" aria-label="Text"><a href="english/" aria-current="page">English</a><a href="latin/">Latin</a><a href="parallel/">Parallel</a><a href="search.html">Search</a></nav></div></header>
+<main id="main" class=""><h1 class="chapter">Sources &amp; method</h1>
+<p>This independent prototype contains no modern Vatican, New American Bible, or <i>Nova Vulgata</i> text.</p>
+<h2>Texts</h2><p><b>English:</b> <i>The Holy Bible in English, Douay-Rheims American Edition of 1899, translated from the Latin Vulgate</i> (the Challoner revision), eBible.org <code>engDRA</code> USFX, marked Public Domain in the archive.</p>
+<p><b>Latin:</b> <i>Clementine Vulgate of 1598 with Glossa Ordinaria Migne edition 1880</i>, eBible.org <code>latVUC</code> USFX, marked Public Domain. The Glossa commentary is deliberately excluded; only scripture is shown.</p>
+<h2>Numbering</h2><p>Both editions use Vulgate numbering, including the Psalms: The psalm beginning <i>Dominus regit me</i> is Psalm 22 here, Psalm 23 in most modern English Bibles. In fourteen chapters the two editions divide a verse boundary differently; parallel pages say so and leave the absent number empty rather than inventing an alignment.</p>
+<h2>Architecture</h2><p>An importer converts USFX to structured JSON, a validator recounts and compares every verse, and a builder emits one static HTML page per chapter. No database, accounts, application server, tracking, or reader data.</p></main>
+<footer>Public-domain texts via eBible.org. An independent prototype — not a Vatican publication and not endorsed by the Holy See. <a href="about.html">Sources &amp; method</a></footer>
+<script src="assets/books.js"></script><script src="assets/app.js"></script></body></html>

@@ -1,0 +1,16 @@
+{
+  "texts": {
+    "english": {
+      "books": 73,
+      "chapters": 1334,
+      "verses": 35811
+    },
+    "latin": {
+      "books": 73,
+      "chapters": 1334,
+      "verses": 35809
+    }
+  },
+  "local_links_checked": 66341,
+  "broken": 0
+}
