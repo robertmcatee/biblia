@@ -1,0 +1,32 @@
+name: Unpack biblia archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack archive and commit tree
+        run: |
+          set -eux
+          test -f biblia-repo.zip
+          unzip -o biblia-repo.zip
+          rm biblia-repo.zip
+          rm .github/workflows/unpack.yml
+          test -f README.md
+          test -f docs/index.html
+          test -f docs/english/john/1.html
+          test -d docs/latin
+          test -d docs/parallel
+          test -d scripts
+          test -d data
+          test -d sources
+          test -d tests
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -n 100
+          git commit -m "Unpack biblia repository"
+          git push
