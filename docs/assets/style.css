@@ -31,3 +31,15 @@ footer{border-top:3px double var(--gold);color:var(--muted);font-size:.88rem;tex
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:640px){header.site{position:static}.prow{grid-template-columns:1fr;gap:.25rem}.prow .la{color:var(--muted);padding-left:1rem;border-left:2px solid var(--line)}main{padding-top:1.2rem}.text p{text-align:left}.settings{margin-left:0}}
 @media print{header.site,.pager,footer{display:none}body{background:#fff}}
+/* Append/replace in Biblia assets/style.css — same overflow class fixed on Catechismus 2026-12-18 */
+.bar>*{min-width:0}
+nav.modes{flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.tools>*{min-width:0}
+.tools select{flex:1 1 100%;width:100%;min-width:0;max-width:100%}
+.tools input{min-width:0;max-width:100%}
+.ref{flex:1 1 10rem;min-width:0}
+.ref input{max-width:100%}
+.books{grid-template-columns:repeat(auto-fill,minmax(min(10.5rem,100%),1fr))}
+main a,footer a{overflow-wrap:anywhere}
+h1,h2{overflow-wrap:break-word}
+@media(max-width:640px){.brand{letter-spacing:.1em}nav.modes{margin-left:0;justify-content:flex-start}}

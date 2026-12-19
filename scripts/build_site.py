@@ -10,7 +10,7 @@ def page(title,root,mode,body,wide=False,tools=''):
     modes=''.join(f'<a href="{root}{m}/"{" aria-current=\"page\"" if m==mode else ""}>{v[0]}</a>' for m,v in MODES.items())
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} — Biblia</title><meta name="description" content="Independent static Bible reader prototype using public-domain texts.">
-<link rel="stylesheet" href="{root}assets/style.css"></head><body data-root="{root}" data-mode="{mode}">
+<link rel="stylesheet" href="{root}assets/style.css?v=2"></head><body data-root="{root}" data-mode="{mode}">
 <a class="skip" href="#main">Skip to text</a><header class="site"><div class="bar">
 <a class="brand" href="{root}index.html"><b>✠</b> Biblia</a><span class="tag">Independent prototype</span>
 <nav class="modes" aria-label="Text">{modes}<a href="{root}search.html">Search</a><button data-act="theme" title="Light or dark" aria-label="Light or dark">◐</button></nav></div>{tools}</header>
