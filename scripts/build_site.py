@@ -13,7 +13,7 @@ def page(title,root,mode,body,wide=False,tools=''):
 <link rel="stylesheet" href="{root}assets/style.css"></head><body data-root="{root}" data-mode="{mode}">
 <a class="skip" href="#main">Skip to text</a><header class="site"><div class="bar">
 <a class="brand" href="{root}index.html"><b>✠</b> Biblia</a><span class="tag">Independent prototype</span>
-<nav class="modes" aria-label="Text">{modes}<a href="{root}search.html">Search</a></nav></div>{tools}</header>
+<nav class="modes" aria-label="Text">{modes}<a href="{root}search.html">Search</a><button data-act="theme" title="Light or dark" aria-label="Light or dark">◐</button></nav></div>{tools}</header>
 <main id="main" class="{'wide' if wide else ''}">{body}</main>
 <footer>Public-domain texts via eBible.org. An independent prototype — not a Vatican publication and not endorsed by the Holy See. <a href="{root}about.html">Sources &amp; method</a></footer>
 <script src="{root}assets/books.js"></script><script src="{root}assets/app.js"></script></body></html>'''
