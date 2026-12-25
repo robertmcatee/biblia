@@ -32,3 +32,6 @@ if(sf){const params=new URLSearchParams(location.search),q=params.get('q')||'',l
   out.innerHTML='<p class="note">'+(hits.length===200?'First 200 results':hits.length+' result'+(hits.length===1?'':'s'))+' for “'+q.replace(/[<>&"]/g,'')+'”</p>'+hits.map(r=>{const x=BOOKS[r[0]];return '<div class="result"><a href="'+root+lang+'/'+x.slug+'/'+r[1]+'.html#v'+r[2]+'">'+x.name+' '+r[1]+':'+r[2]+'</a><div>'+r[3].replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</div></div>'}).join('');
  }).catch(()=>out.textContent='Search index could not be loaded. Serve the folder over HTTP rather than opening it as a file.');}}
 })();
+
+/* The way home (2026-12-25): the house link rides in the header bar of every page. */
+(function(){function add(){var nav=document.querySelector('nav.modes');if(!nav||nav.querySelector('a.house'))return;var a=document.createElement('a');a.className='house';a.href='https://robertmcatee.net/';a.textContent='Robert McAtee';nav.appendChild(a);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();
