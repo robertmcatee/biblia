@@ -26,7 +26,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textar
 const sf=document.querySelector('#search-form');
 if(sf){const params=new URLSearchParams(location.search),q=params.get('q')||'',lang=params.get('lang')||'english';
  sf.q.value=q;sf.lang.value=lang;const out=document.querySelector('#results');
- if(q){out.textContent='Searching…';fetch(root+'assets/search-'+(lang==='latin'?'la':'en')+'.json').then(r=>r.json()).then(rows=>{
+ if(q){out.textContent='Searching…';fetch(root+'assets/search-'+(lang==='latin'?'la':lang==='spanish'?'es':'en')+'.json').then(r=>r.json()).then(rows=>{
   const terms=norm(q).split(' ').filter(Boolean),hits=[];
   for(const r of rows){const t=norm(r[3]);if(terms.every(x=>t.includes(x))){hits.push(r);if(hits.length>=200)break}}
   out.innerHTML='<p class="note">'+(hits.length===200?'First 200 results':hits.length+' result'+(hits.length===1?'':'s'))+' for “'+q.replace(/[<>&"]/g,'')+'”</p>'+hits.map(r=>{const x=BOOKS[r[0]];return '<div class="result"><a href="'+root+lang+'/'+x.slug+'/'+r[1]+'.html#v'+r[2]+'">'+x.name+' '+r[1]+':'+r[2]+'</a><div>'+r[3].replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</div></div>'}).join('');
