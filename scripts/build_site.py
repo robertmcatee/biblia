@@ -13,7 +13,7 @@ def page(title,root,mode,body,wide=False,tools=''):
     modes=''.join(f'<a href="{root}{m}/"{" aria-current=\"page\"" if m==mode else ""}>{v[0]}</a>' for m,v in MODES.items())
     return f'''<!doctype html><html lang="{LANGATTR[mode]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} — Biblia</title><meta name="description" content="Independent static Bible reader prototype using public-domain texts.">
-<link rel="stylesheet" href="{root}assets/style.css?v=3"></head><body data-root="{root}" data-mode="{mode}">
+<link rel="stylesheet" href="{root}assets/style.css?v=4"></head><body data-root="{root}" data-mode="{mode}">
 <a class="skip" href="#main">Skip to text</a><header class="site"><div class="bar">
 <a class="brand" href="{root}index.html"><b>✠</b> Biblia</a><span class="tag">Independent prototype</span>
 <nav class="modes" aria-label="Text">{modes}<a href="{root}search.html">Search</a><button data-act="theme" title="Light or dark" aria-label="Light or dark">◐</button></nav></div>{tools}</header>
@@ -54,7 +54,7 @@ def main():
     hero='''<section class="hero"><div class="rule">✠</div><h1>Biblia</h1><p>Scripture, readable. A static reader prototype in the complete public-domain Douay-Rheims and Clementine Vulgate — every book, chapter, and verse at a stable address.</p>
 <form class="ref"><label class="sr" for="ref">Go to reference</label><input id="ref" placeholder="John 1:14 · Psalm 22 · Tobit 3" autocomplete="off"><button>Read</button></form>
 <p><a href="english/john/1.html">English</a> · <a href="latin/john/1.html">Latin</a> · <a href="spanish/john/1.html">Español</a> · <a href="parallel/john/1.html">Parallel</a> · <a href="search.html">Search the text</a></p></section>'''
-    write(SITE/'index.html',page('Biblia','', 'english',hero+book_list('english','',EN),wide=True))
+    write(SITE/'index.html',page('Biblia','', 'english',hero+book_list('english','',EN),wide=True,tools=tools('','english',EN)))
     write(SITE/'search.html',page('Search','','english','''<h1 class="chapter">Search</h1><form id="search-form" class="tools" style="padding:0"><input name="q" type="search" placeholder="in the beginning" style="flex:1" required><select name="lang"><option value="english">English</option><option value="latin">Latin</option><option value="spanish">Español</option></select><button>Search</button></form><p class="note">All words must occur in the verse. The index is a static file; nothing is sent to a server.</p><div id="results" aria-live="polite"></div>'''))
     write(SITE/'about.html',page('Sources and method','','english','''<h1 class="chapter">Sources &amp; method</h1>
 <p>This independent prototype contains no modern Vatican, New American Bible, or <i>Nova Vulgata</i> text.</p>
