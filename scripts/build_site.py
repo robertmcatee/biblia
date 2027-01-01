@@ -13,7 +13,8 @@ def page(title,root,mode,body,wide=False,tools=''):
     modes=''.join(f'<a href="{root}{m}/"{" aria-current=\"page\"" if m==mode else ""}>{v[0]}</a>' for m,v in MODES.items())
     return f'''<!doctype html><html lang="{LANGATTR[mode]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} — Biblia</title><meta name="description" content="Independent static Bible reader prototype using public-domain texts.">
-<link rel="stylesheet" href="{root}assets/style.css?v=4"></head><body data-root="{root}" data-mode="{mode}">
+<link rel="stylesheet" href="{root}assets/style.css?v=4"><link rel="stylesheet" href="https://robertmcatee.net/assets/estate/estate.css"></head><body data-root="{root}" data-mode="{mode}">
+<noscript><div class="estate-ribbon estate-ribbon--georgia"><a class="estate-ribbon-door" href="https://robertmcatee.net/">ROBERT MᶜATEE</a><span><a class="estate-ribbon-stop" href="https://robertmcatee.net/projects">Projects</a><a class="estate-ribbon-stop" href="https://robertmcatee.net/log">The Log</a></span></div></noscript>
 <a class="skip" href="#main">Skip to text</a><header class="site"><div class="bar">
 <a class="brand" href="{root}index.html"><b>✠</b> Biblia</a><span class="tag">Independent prototype</span>
 <nav class="modes" aria-label="Text">{modes}<a href="{root}search.html">Search</a><button data-act="theme" title="Light or dark" aria-label="Light or dark">◐</button></nav></div>{tools}</header>

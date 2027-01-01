@@ -57,16 +57,16 @@ All in `docs/assets/app.js`; all persist in `localStorage`; nothing is sent to a
 - Text size: `--size` is set inline from key `bible-size` (default `1.16`); A−/A+ step it by `0.07`, clamped `0.95–1.6`.
 - Verse numbers: `html[data-verses]` from key `bible-verses` (default `on`); `off` hides `sup.vno`.
 
-## Estate kit status — partial
+## Estate kit status — on the kit (repaired 2027-01-01)
 
-On the kit for the ribbon only; local copies remain (flagged below).
+On the kit for the ribbon and the typeface; the local copies and builder gaps flagged in the 2027-01-01 design pass were repaired the same day (see the repair notes below).
 
 - Ribbon (kit, JS-injected): `docs/assets/app.js` ends with a kit loader (comment dated 2026-12-28). If no `assets/estate/estate.css` link is present it adds one for `https://robertmcatee.net/assets/estate/estate.css`, plants `<div data-estate-ribbon data-font="georgia">` as the first body child, and loads `https://robertmcatee.net/assets/estate/estate.js`, which injects the band. Chapter pages carry no kit tags of their own and get the ribbon only this way — verified live: a chapter page's static HTML has no estate link, while the index does.
-- Static fallback (kit-classed, allowed): `docs/index.html`, `docs/search.html`, and `docs/about.html` each carry a static estate.css `<link>` and a `<noscript>` ribbon in kit classes (`estate-ribbon estate-ribbon--georgia`, door `ROBERT MᶜATEE`, stops Projects / The Log). Live HTML for `/biblia/`, `/biblia/english/genesis/1.html`, and `/biblia/search.html` matches this pattern on 2027-01-01.
-- Local copy — VIOLATION, flagged: `docs/assets/style.css` opens with four local `@font-face` rules for Tobacco Serif, serving local `.otf` files from `docs/assets/fonts/` (Regular/Bold/Italic/BoldItalic, `format('opentype')`). The kit's estate.css carries the same face (WOFF2 first, then TTF). Under STANDARDS-QC.md a migrated page carries no local `@font-face` for Tobacco Serif.
+- Static fallback (kit-classed, allowed): every published page carries a static estate.css `<link>` and a `<noscript>` ribbon in kit classes (`estate-ribbon estate-ribbon--georgia`, door `ROBERT MᶜATEE`, stops Projects / The Log), emitted by the builder template. Before the 2027-01-01 repair only `docs/index.html`, `docs/search.html`, and `docs/about.html` carried them.
+- Local copy — REPAIRED 2027-01-01: `docs/assets/style.css` (and its `site/` twin) previously opened with four local `@font-face` rules for Tobacco Serif serving local `.otf` files. The rules are removed and the unreferenced font files deleted from both trees; the face now comes only from the kit's estate.css (WOFF2 first, then TTF), as STANDARDS-QC.md requires.
 - No local `.mc` and no local ribbon CSS/markup (outside the allowed noscript fallback) were found; the name appears in set type only inside the kit ribbon.
 - No grouped estate footer: readers stand outside the grouped footer's list in STANDARDS-QC.md, and this code carries only its own one-line footer (above).
-- Builder gap: the page template in `scripts/build_site.py` emits only `assets/style.css?v=4` — no estate.css link and no noscript ribbon — and outputs to `site/`, not `docs/`. A rebuild from that template would drop the static kit tags now present in the published `docs/` index/search/about pages; the `app.js` loader would still inject the ribbon.
+- Builder gap — REPAIRED 2027-01-01: the page template in `scripts/build_site.py` now emits the estate.css `<link>` and the noscript ribbon on every page, and `site/assets/app.js` — which still carried the retired 2026-12-25 local ribbon injector (a `.house-ribbon` div with inline styles in the retired livery) — was synced to the published `docs/assets/app.js` with the kit loader. The builder still outputs to `site/`; `docs/` is synced from a verified build. A fresh build was verified to differ from the previously published pages only by the added kit chrome (5,632 of 5,635 pages; the other 3 already carried it).
 
 ## Design changes
 
